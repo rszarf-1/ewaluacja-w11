@@ -10,6 +10,32 @@ a{color:#124843;text-underline-offset:3px}a:focus-visible,summary:focus-visible{
 section{padding:16px 21px;background:#e4e9da;border-left:4px solid #45766a}section h2{margin-top:0}li{margin:6px 0}ol{padding-left:23px}
 details{margin-top:20px;font-size:16px}summary{cursor:pointer;font-weight:600}footer{margin-top:20px;color:#41605a;font-size:14px}
 @media(max-width:640px){#episodes{grid-template-columns:1fr}article{padding:15px}header{padding:17px 0}h2{font-size:25px}main{padding-top:12px}}
+/* W11 context */
+#droga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0;list-style:none;margin:15px 0 17px}
+#droga li{margin:0;padding:12px 15px;background:#e4e9df;border-top:3px solid #aebfb4;font-size:15px}
+#droga li[aria-current]{background:#153f38;color:#fffaf0;border-color:#efb350}
+#droga strong{display:block;font-size:13px;letter-spacing:.025em;margin-bottom:3px;color:#37594f}
+#droga [aria-current] strong{color:#ffd18b}
+.wstep{max-width:86ch}
+.wstep h2{margin-top:5px}
+.skrot{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:15px;font-weight:650;margin-top:12px}
+#przygotowanie,#episodes{scroll-margin:16px}
+#przygotowanie{padding:clamp(16px,3vw,30px);margin-top:16px;border:1px solid #cdd7c8;border-top:4px solid #285d50;background:#eaf0e5;border-radius:4px}
+#przygotowanie h2{margin:0 0 10px}
+#przygotowanie h3{margin:0 0 4px;font-size:19px;line-height:1.32}
+.kroki{list-style:none;margin:15px 0 0;padding:0;counter-reset:etap}
+.kroki li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:10px;border-top:1px solid #c7d4c3;padding:17px 0;margin:0;counter-increment:etap}
+.kroki li:before{content:counter(etap);background:#164a41;color:white;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;font-size:17px;font-weight:650}
+.kroki p{margin:5px 0}
+.kroki blockquote{margin:10px 0 0;padding:12px 15px;background:#fffdf5;border-left:3px solid #c68a3a;font:19px/1.45 Georgia,serif}
+#przyklad{margin:0 0 18px;padding:0 16px;background:#fffdf5;border:1px solid #d5dacb;border-radius:5px}
+#przyklad summary{padding:13px 0;color:#16483f}
+#przyklad[open]{padding-bottom:10px}
+#przyklad p{margin:0 0 12px}
+#przygotowanie .razem{border-top:1px solid #c7d4c3;padding-top:16px}
+@media(max-width:670px){#droga{grid-template-columns:1fr;margin:12px 0;gap:3px}#droga li{padding:8px 11px;border-top:0;border-left:4px solid #acbfb3;font-size:14px}#droga strong{display:inline;margin-right:6px}.kroki li{grid-template-columns:29px minmax(0,1fr);gap:8px}.kroki li:before{height:26px;width:26px;font-size:15px}.kroki blockquote{margin-left:-37px;font-size:17px}.kroki h3{font-size:17px}.skrot{font-size:14px;gap:5px 15px}}
+@media print{header,header small,header p{background:white!important;color:#163f38!important}.stamp,.skrot,.scene,#episodes,.note,footer,main>details{display:none!important}#przygotowanie{background:#fff;font-size:14px}.kroki li{break-inside:avoid}.kroki li:before{background:white;color:#163f38}}
+/* W11 end */
 
 body{background:#f6f3eb}
 header{background:#103733;border-top:0;box-shadow:inset 0 5px #edb255}
@@ -37,16 +63,45 @@ a:focus-visible,summary:focus-visible{outline-offset:2px;outline:3px solid #a34a
 @media(max-width:640px){header small{font-size:11px;letter-spacing:.06em}article{padding:0 15px 15px}article .scene{margin:0 -15px 12px}article h2{font-size:28px}.note{font-size:14px}#episodes{gap:15px}header{padding-top:22px}main{font-size:16px}}
 </style></head>
 <body><header><div><small>Warsztat 11 &nbsp; / &nbsp; Przed zajęciami · 20–25 min</small><div class="stamp" aria-hidden="true" style="width:auto"><span>SPRAWA</span>047</div><h1>Od kiedy?</h1><p>Miasto chce skrócić kolejkę do napraw. Jak zamówić badanie, któremu można zaufać?</p></div></header>
-<main><p><b>Zacznij od własnego projektu.</b> Otwórz matrycę C i wybierz jedno pytanie. Zachowaj jego kod. Przygotuj kartę D albo miejsce na dwa zdania w notatkach.</p>
+<main><div class="wstep">
+<h2>Od planu badania do zamówienia</h2>
+<p>Na poprzednich zajęciach w matrycy C określaliśmy, jak odpowiedzieć na pytania ewaluacyjne. Teraz wyobraź sobie, że badanie Twojego programu ma przeprowadzić zewnętrzna firma. <b>Co musisz jej przekazać, żeby wynik przydał się osobie podejmującej decyzję?</b></p>
+</div>
+<ol id="droga" aria-label="Miejsce w cyklu warsztatów">
+<li><strong>W10 · Matryca C</strong>Jak zbierzemy i sprawdzimy dane?</li>
+<li aria-current="step"><strong>W11 · Zamówienie w karcie D</strong>Co zlecimy i jak sprawdzimy pracę?</li>
+<li><strong>W12 · Wykorzystanie wyników</strong>Komu i jak przekażemy wnioski?</li>
+</ol>
+<div class="wstep"><p>Oba filmy pokazują to samo zamówienie. Najpierw zobaczysz, o co musi dopytać firma. Potem sprawdzisz, co komisja może wywnioskować z oferty. Na warsztacie wykorzystasz te dwie perspektywy, żeby z partnerem sprawdzić fragment własnego <b>opisu przedmiotu zamówienia (OPZ)</b>.</p>
+<p><b>Przed filmami</b> wybierz jedno pytanie z matrycy C. Miej pod ręką kartę D albo miejsce na krótką notatkę.</p></div>
+<nav class="skrot" aria-label="Na tej stronie"><a href="#episodes">Przejdź do filmów ↓</a><a href="#przygotowanie">Co przynieść na zajęcia? ↓</a></nav>
 
 <div id="episodes">
 <article><a class="scene" tabindex="-1" aria-hidden="true" href="Oferent/"><img width="826" height="413" style="height:auto" src="Oferent/kadr.jpg" alt=""></a><small>01 &nbsp; / &nbsp; 6 min 48 s</small><h2>Oferent</h2><p>Lena i Bartek mają zdecydować, czy przyjąć zlecenie. Czego muszą się dowiedzieć, zanim obiecają wynik?</p><a class="watch" id="start" href="Oferent/">Obejrzyj pierwszy film <span aria-hidden="true">→</span></a></article>
 <article><a class="scene" tabindex="-1" aria-hidden="true" href="Komisja_2/"><img width="826" height="413" style="height:auto" src="Komisja_2/kadr.jpg" alt=""></a><small>02 &nbsp; / &nbsp; 7 min 18 s</small><h2>Komisja</h2><p>Teraz to Ty oceniasz ofertę. Co wiesz z dokumentu, a co pamiętasz tylko z rozmowy w firmie?</p><a class="watch" href="Komisja_2/">Obejrzyj drugi film <span aria-hidden="true">→</span></a></article>
-</div><p class="note"><b>Jak oglądać?</b> Każdy film zatrzyma się dwa razy. Zanim odsłonisz warianty, odpowiedz własnymi słowami. Pytania pojawiają się pod filmem, więc zostań w widoku strony. W trybie „Powtórka” znajdziesz po cztery pytania.</p><br>
-<section><h2>Co przynieść na zajęcia?</h2><p>Przy kodzie pytania zapisz odbiorcę, decyzję i jej termin. Uzupełnij dwa zdania dla własnego programu.</p>
-<ol><li><b>Po oferencie</b> &nbsp;„Do … osoba lub instytucja … udostępni wykonawcy …”. Jeśli nie masz pewności, zaznacz, kto ma potwierdzić dostęp.</li>
-<li><b>Po komisji</b> &nbsp;„Jeżeli zabraknie …, wykonawca …, a przy odbiorze sprawdzę …”.</li></ol>
-<p>Na zajęciach partner spróbuje znaleźć lukę w tych zapisach. Wtedy uzupełnisz pola „Uwaga wykonawcy” i „Moja decyzja”. <b>Nic teraz nie wysyłaj.</b></p></section>
+</div>
+<section id="przygotowanie" aria-labelledby="co-przyniesc"><h2 id="co-przyniesc">Co przynieść na zajęcia?</h2>
+<p><b>Przygotuj jeden wiersz matrycy C i dwa robocze zdania o swoim programie.</b> Możesz pisać w karcie D albo w notatkach. Wystarczy, że na zajęciach pokażesz swój zapis partnerowi. Nie musisz teraz wypełniać całej karty ani niczego wysyłać.</p>
+<ol class="kroki">
+<li><div><h3>Wybierz pytanie i decyzję</h3>
+<p>Zachowaj kod i treść pytania z C. Wróć do karty B i przypomnij sobie, kto wykorzysta odpowiedź. Zapisz, <b>co ta osoba ma zdecydować i do kiedy</b>. Jeśli termin jest założeniem, zaznacz to. W części 1 karty D pomogą Ci pola „Mój odbiorca” i „Pytania dla wykonawcy”.</p></div></li>
+<li><div><h3>Po „Oferencie” napisz, skąd firma weźmie dane</h3>
+<p>Wybierz z tego wiersza C jedno źródło ważne dla odpowiedzi. W polu „Dane i dostęp” w części 2 karty D określ, kto, kiedy i w jakiej postaci przekaże dane. Jeśli dostęp jest niepewny, dopisz, z kim trzeba go ustalić.</p>
+<blockquote>„Do … [kto] udostępni wykonawcy … [jakie dane, za jaki okres i w jakiej postaci]”.</blockquote></div></li>
+<li><div><h3>Po „Komisji” napisz, jak sprawdzisz pracę firmy</h3>
+<p>Wyobraź sobie jedną możliwą lukę w tym źródle. Co ma wtedy zrobić wykonawca? W polu „Warunek odbioru pracy” wskaż, po czym rozpoznasz w gotowym materiale, że postąpił zgodnie z ustaleniem. Możesz powiązać ten zapis z polem „Brak danych lub rozbieżność”.</p>
+<blockquote>„Jeżeli zabraknie …, wykonawca …, a przy odbiorze sprawdzę …”.</blockquote></div></li>
+</ol>
+<details id="przyklad"><summary>Zobacz przykładową notatkę do karty D · zajęcia w bibliotece</summary>
+<p><b>P2.</b> Jaki odsetek zapisanych osób przyszedł na pierwsze zajęcia komputerowe w każdej filii?</p>
+<p><b>Odbiorca i decyzja.</b> Do końca maja kierowniczka biblioteki wybierze filię, w której przetestuje telefoniczne przypomnienia. Termin przyjmuję roboczo.</p>
+<p><b>1. Dane i dostęp.</b> Do 10 maja koordynatorzy filii udostępnią wykonawcy zestawienia marcowych zapisów i obecności na pierwszych zajęciach, połączone kodem uczestnika.</p>
+<p><b>2. Warunek odbioru.</b> Jeżeli zabraknie listy obecności, wykonawca oznaczy wynik filii jako nieznany, a przy odbiorze sprawdzę, czy w tabeli odróżniono brak listy od potwierdzonej zerowej frekwencji.</p>
+<p><b>Dlaczego to ważne?</b> Brak listy mógłby sprawić, że kierowniczka skieruje przypomnienia do filii, która wcale nie miała najniższej frekwencji.</p>
+</details>
+<div class="razem"><h3>Co zrobimy z tym na warsztacie?</h3>
+<p>Partner wcieli się w oferenta i spróbuje wskazać, jak można spełnić Twoje wymaganie, a mimo to oddać mylący wynik. Zdecydujesz, czy zmienić zapis, i uzasadnisz swój wybór. <b>Pola „Uwaga wykonawcy” i „Moja decyzja” zostaw na tę rozmowę.</b></p>
+<p><a href="#episodes">Wróć do filmów ↑</a></p></div></section>
 <details><summary>Filmy bez interakcji i tekst dialogów</summary><p>Jeśli wolisz, otwórz film MP4 lub przeczytaj dialogi. Wykonaj to samo zadanie.</p>
 <p><b>Oferent</b> &nbsp; <a href="Oferent/Oferent_telefon.mp4">Pionowo</a> · <a href="Oferent/Oferent_sala.mp4">Poziomo</a> · <a href="Oferent/Dialogi.txt">Dialogi</a></p>
 <p><b>Komisja</b> &nbsp; <a href="Komisja_2/Od_kiedy_telefon.mp4">Pionowo</a> · <a href="Komisja_2/Od_kiedy_sala.mp4">Poziomo</a> · <a href="Komisja_2/Dialogi.txt">Dialogi</a></p></details>
